@@ -1,0 +1,53 @@
+<!-- Inherit from base.html (template inheritance) -->
+{% extends "base.html" %}
+
+<!-- Override title block -->
+{% block title %}{{ action }}{% endblock %}
+
+<!-- Override content block -->
+{% block content %}
+<h1>{{ action }} Record</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category, message in messages %}
+<div class="alert alert-{{ category }}">{{ message }}</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST" action="">
+    <!-- hidden_tag(): includes CSRF token (prevents CSRF attacks) -->
+    {{ form.hidden_tag() }}
+
+    <div>
+        {{ form.title.label }}
+        {{ form.title(size=50) }}
+
+        {% if form.title.errors %}
+        <ul class="errors">
+            {% for error in form.title.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    <div>
+        {{ form.content.label }}
+        {{ form.content(rows=10, cols=50) }}
+
+        {% if form.content.errors %}
+        <ul class="errors">
+            {% for error in form.content.errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+    <div>
+        {{ form.submit }}
+    </div>
+</form>
+
+
+{% endblock %}
